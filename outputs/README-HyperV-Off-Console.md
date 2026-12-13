@@ -16,12 +16,13 @@ managed PC, stop and contact IT.
 
 ### Offline recovery
 
-Keep these steps available on another device. If sign-in fails, use **Sign-in
+Copy this README to another device or print it before making changes. If sign-in fails, use **Sign-in
 options** and select your password. If Windows will not boot, open Windows
 Recovery Environment and choose **Troubleshoot → Advanced options → System
 Restore**. Select a point from before the change. Windows may require the
-drive recovery key. If no suitable point is available, contact support before
-attempting further changes.
+drive recovery key. If no suitable point is available, stop. Contact your administrator or
+Microsoft support with the error message. Do not send any recovery key. If a
+backup exists, ask for help verifying it before restoring anything.
 
 After recovery, verify BitLocker protection, Windows Security, account access
 and any required virtualisation features. Re-enrol Windows Hello if necessary.

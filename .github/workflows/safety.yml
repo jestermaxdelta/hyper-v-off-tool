@@ -10,3 +10,6 @@ jobs:
       - name: Inspect the confirmation handlers and packaged guide offline
         shell: powershell
         run: .\tests\ConfirmSafety.ps1
+      - name: Verify simulated restart outcomes and support redaction
+        shell: powershell
+        run: .\tests\RestartSafety.ps1
