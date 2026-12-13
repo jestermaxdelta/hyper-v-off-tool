@@ -1,0 +1,12 @@
+name: Review recovery and cancellation
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  safety:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Inspect the confirmation handlers and packaged guide offline
+        shell: powershell
+        run: .\tests\ConfirmSafety.ps1

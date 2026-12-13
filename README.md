@@ -1,5 +1,32 @@
 # Hyper-V Off Tool
 
+## Before making changes
+
+**Changing these settings reduces Windows security.** Credential isolation,
+memory integrity and PIN sign-in may be lost. A restore point cannot guarantee
+recovery of account credentials, firmware policy or personal files. On a
+managed PC, stop and contact IT.
+
+- Keep an independent backup of your files and confirm you can sign in with
+  your password. Save your BitLocker recovery key somewhere accessible from
+  another device. Never put it in a support ticket.
+- To leave the confirmation screen before starting, choose **Cancel**, close
+  that sheet or press **Esc**. Cancelling a restart later only postpones the
+  reboot. It cannot undo changes already made.
+
+### Offline recovery
+
+Keep these steps available on another device. If sign-in fails, use **Sign-in
+options** and select your password. If Windows will not boot, open Windows
+Recovery Environment and choose **Troubleshoot → Advanced options → System
+Restore**. Select a point from before the change. Windows may require the
+drive recovery key. If no suitable point is available, contact support before
+attempting further changes.
+
+After recovery, verify BitLocker protection, Windows Security, account access
+and any required virtualisation features. Re-enrol Windows Hello if necessary.
+Use your organisation's recovery process for managed devices.
+
 A premium dark-themed Windows utility that **fully disables Hyper-V, VBS (Virtualization Based Security), Credential Guard, Memory Integrity (HVCI), Windows Hello PIN sign-in, and every Windows feature that depends on the Microsoft hypervisor** — with built-in safety rails, automatic restart handling, and a clean customer-facing UI.
 
 Built for Windows PowerShell 5.1 (built into Windows). No dependencies, no install.
