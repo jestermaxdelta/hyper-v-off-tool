@@ -1379,7 +1379,7 @@ $xamlText = @'
                     <Border Width="32" Height="32" CornerRadius="16" Background="#241530" VerticalAlignment="Top"><TextBlock Text="&#xE7A7;" FontFamily="{StaticResource IconFont}" FontSize="13" Foreground="{StaticResource AccentBrush}" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
                     <StackPanel Grid.Column="1" Margin="14,0,0,0">
                       <TextBlock Text="How do I undo it?" FontWeight="SemiBold" FontSize="13.5"/>
-                      <TextBlock Style="{StaticResource Body}" FontSize="12.5" Foreground="#B0A4BC" Margin="0,4,0,0" Text="Open System Restore and choose the restore point named 'Before disabling Hyper-V and VBS'. The tool created and checked it before changing anything. Your personal files are not affected by a restore."/>
+                      <TextBlock Style="{StaticResource Body}" FontSize="12.5" Foreground="#B0A4BC" Margin="0,4,0,0" Text="Check System Restore for 'Before disabling Hyper-V and VBS'. If missing, stop and contact your administrator. See Offline recovery in the bundled README on another device. A restore point cannot guarantee full recovery. Never share your recovery key."/>
                     </StackPanel>
                   </Grid>
                   <Grid>
@@ -2843,12 +2843,26 @@ function Invoke-RestartNow {
     Update-View
 }
 
-function Invoke-CancelRestart {
+function Request-RestartDeferral {
     & shutdown.exe /a 2>&1 | Out-Null
+    return ($LASTEXITCODE -eq 0)
+}
+
+function Invoke-CancelRestart {
+    try { $deferred = Request-RestartDeferral }
+    catch { $deferred = $false }
+    if (-not $deferred) {
+        Add-UiEvent -Level Warning -Code 'RESTART_DEFERRAL_FAILED' `
+            -Message 'Windows did not confirm the restart was postponed.' `
+            -ActionRequired 'Save your work now. Windows may still restart. Check Activity before continuing.'
+        Show-Toast 'Restart may still happen. Save your work now.' 'Warn'
+        Update-View
+        return
+    }
     Add-UiEvent -Level Action -Code 'RESTART_CANCELLED' `
         -Message 'The automatic restart was cancelled.' `
         -ActionRequired 'Restart Windows when you are ready. The tool carries on automatically after the restart.'
-    Show-Toast 'Restart cancelled. Restart whenever you are ready.' 'Accent'
+    Show-Toast 'Restart postponed. Security settings are unchanged by this cancellation.' 'Accent'
     Update-View
 }
 
@@ -2894,7 +2908,8 @@ function Get-SupportText {
         $count++
     }
     if ($count -eq 0) { $lines.Add('(none)') }
-    return ($lines -join "`r`n")
+    # Redact common 48-digit recovery-password forms in pasted event text.
+    return (($lines -join "`r`n") -replace '(?<!\d)(?:\d{6}[\s-]*){7}\d{6}(?!\d)', '[redacted]')
 }
 
 function Copy-SupportDetails {
