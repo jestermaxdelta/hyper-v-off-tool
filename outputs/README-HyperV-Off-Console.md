@@ -16,8 +16,8 @@ managed PC, stop and contact IT.
 
 ### Offline recovery
 
-Copy this README to another device or print it before making changes. If sign-in fails, use **Sign-in
-options** and select your password. If Windows will not boot, open Windows
+Copy this README to another device or print it before making changes.
+If sign-in fails, use **Sign-in options** and select your password. If Windows will not boot, open Windows
 Recovery Environment and choose **Troubleshoot → Advanced options → System
 Restore**. Select a point from before the change. Windows may require the
 drive recovery key. If no suitable point is available, stop. Contact your administrator or
@@ -68,8 +68,9 @@ right always does the next right thing (for example **Restart now** or
 ## How to undo it
 
 Open **Help** in the tool and click **Open System Restore**, or run
-`rstrui.exe`. Choose the restore point named
-"Before disabling Hyper-V and VBS". A restore does not affect personal files.
+`rstrui.exe`. Look for **Before disabling Hyper-V and VBS**. If the point is
+missing or the restore fails, stop and follow the offline recovery checklist
+above. Verify account access and Windows Security after recovery.
 
 ## Logs and saved files
 
@@ -83,8 +84,9 @@ The tool keeps its log and recovery files here:
 - `Backup-*` folders contain the saved boot and security settings.
 
 If something fails, the Home page names the fix and the Activity entry says what
-to do next. To ask for help, click **Copy for support** on the Activity page and
-paste it into your message.
+to do next. **Copy for support** copies the status and recent activity. Review
+the text privately and remove computer names, personal paths and any secrets
+before sharing it.
 
 ## Smart behavior
 
