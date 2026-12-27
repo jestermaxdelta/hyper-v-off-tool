@@ -32,4 +32,4 @@ If the values differ, stop. Otherwise choose **Extract All**, keep the files tog
 
 A restore point cannot guarantee full recovery. Review **Activity → Copy for support** before sharing anything. Remove computer names, personal paths and any secrets.
 
-[Full guide](GUIDE.md) · [Log locations](GUIDE.md#logs-and-files) · [Troubleshooting](GUIDE.md#troubleshooting) · [Recovery checks](tests/RestartSafety.ps1)
+[Full guide](GUIDE.md) · [Log locations](GUIDE.md#logs-and-files) · [Troubleshooting](GUIDE.md#troubleshooting) · [Recovery checks](https://github.com/jestermaxdelta/hyper-v-off-tool/blob/master/tests/RestartSafety.ps1)
