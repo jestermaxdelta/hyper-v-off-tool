@@ -42,7 +42,7 @@ This page describes that version. The newer window in this repo is not released 
 
 ## Turn it back on
 
-1. **Go back to the restore point.** Press <kbd>Win</kbd>+<kbd>R</kbd>, run `rstrui` and pick **Before disabling Hyper-V and VBS** with the date of your run. It removes programs and drivers installed since then. If Windows does not start, use **Troubleshoot → Advanced options → System Restore**.
+1. **Go back to the restore point.** Press <kbd>Win</kbd>+<kbd>R</kbd>, run `rstrui` and pick **Before disabling Hyper-V and VBS** with the date of your run. It removes programs and drivers installed since then, and it cannot promise to bring back firmware settings or saved sign-ins. If Windows does not start, use **Troubleshoot → Advanced options → System Restore**.
 2. **Let the hypervisor start again.** The restore point may not cover boot settings. Run this in PowerShell as administrator. "Element not found" is fine.
 
    ```powershell
@@ -53,7 +53,7 @@ This page describes that version. The newer window in this repo is not released 
 3. **Turn on the features you use.** Press <kbd>Win</kbd>+<kbd>R</kbd>, run `optionalfeatures` and tick them. WSL 2 needs **Virtual Machine Platform**. The others are **Hyper-V**, **Windows Sandbox** and **Windows Hypervisor Platform**. Restart.
 4. **Turn on Memory Integrity** in **Windows Security → Device security → Core isolation details** if it is off, and restart.
 5. **Set up your PIN** in **Settings → Accounts → Sign-in options**, then fingerprint or face.
-6. **Check it.** Run `msinfo32`. **Virtualization-based security** should say **Running**.
+6. **Check it.** Run `msinfo32`. **Virtualization-based security** should say **Running**. If you used Credential Guard, it must also be listed under the security services that are running.
 
 **No restore point?** Windows 11 24H2 deletes them after [60 days at most](https://support.microsoft.com/en-us/help/5060842), so do not wait. Without one there is no complete way back. Keep the `Backup-` folder in `C:\ProgramData\Disable-HyperV-Fully` and ask someone experienced to restore from it. It holds your old boot, VBS and Credential Guard settings and a list of your Windows features, but not your PIN settings.
 
