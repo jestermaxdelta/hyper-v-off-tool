@@ -1,5 +1,9 @@
 # Hyper-V Off Tool
 
+This guide describes the window in this repo, which is newer than the v1.0.2
+download. For v1.0.2, and for how to turn everything back on, follow the
+[README](README.md).
+
 ## Before making changes
 
 **Changing these settings reduces Windows security.** Credential isolation,
