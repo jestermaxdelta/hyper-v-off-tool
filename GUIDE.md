@@ -1,7 +1,6 @@
 # Hyper-V Off Tool
 
-This guide describes the window in this repo, which is newer than the v1.0.2
-download. For v1.0.2, and for how to turn everything back on, follow the
+This guide describes version 1.1.0. How to turn everything back on is in the
 [README](README.md).
 
 ## Before making changes
@@ -31,7 +30,7 @@ After recovery, verify BitLocker protection, Windows Security, account access
 and any required virtualisation features. Re-enrol Windows Hello if necessary.
 Use your organisation's recovery process for managed devices.
 
-A premium dark-themed Windows utility that **fully disables Hyper-V, VBS (Virtualization Based Security), Credential Guard, Memory Integrity (HVCI), Windows Hello PIN sign-in, and every Windows feature that depends on the Microsoft hypervisor** — with built-in safety rails, automatic restart handling, and a clean customer-facing UI.
+A Windows app that **fully disables Hyper-V, VBS (Virtualization Based Security), Credential Guard, Memory Integrity (HVCI), Windows Hello PIN sign-in, and every Windows feature that depends on the Microsoft hypervisor**. It makes a restore point first and handles the restarts itself.
 
 Built for Windows PowerShell 5.1 (built into Windows). No dependencies, no install.
 
