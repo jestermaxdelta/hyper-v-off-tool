@@ -1,5 +1,9 @@
 # Hyper-V Off Tool
 
+This guide describes the window in this repo, which is newer than the v1.0.2
+download. For v1.0.2, and for how to turn everything back on, follow the
+[README](README.md).
+
 ## Before making changes
 
 **Changing these settings reduces Windows security.** Credential isolation,
@@ -137,9 +141,30 @@ The Activity page has filters for **All / Needs attention / Failed**, every fail
 |---|---|
 | "PIN isn't available" at sign-in | Expected — sign in with the account password. |
 | Verification still fails after restarts | Open `Final-Status.txt`; the named failed check tells you what to fix. Domain-joined PCs may have policy re-enabling VBS. |
+| "BitLocker state is unknown" | The run stopped before any Hyper-V or security setting was changed. Confirm you have the recovery key, then retry. |
+| BitLocker stays paused after a run | `Resume-BitLocker -MountPoint 'C:'` in PowerShell as administrator. |
+| **Check this PC** logs a failure | Before a run this only means Hyper-V or VBS is still on. |
 | Firmware prompt was declined | Run the tool again and accept the prompt (F3). |
 | Defender won't start after Testing-page restore | Restart the PC, then open `windowsdefender:` from Run and let it update. |
 | Feature disable errors | `DISM /Online /Cleanup-Image /RestoreHealth`, restart, retry. |
+
+---
+
+## Command line
+
+`Disable-HyperV-Fully.ps1` does the work and can run without the window. **Without a switch it starts at once and does not ask you to confirm.** To only check the PC, open PowerShell as administrator in the unpacked folder:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\Disable-HyperV-Fully.ps1 -VerifyOnly
+```
+
+It prints `RESULT: Windows hypervisor fully disabled = True` when everything is off.
+
+| Switch | What it does |
+|---|---|
+| `-VerifyOnly` | Checks and writes `Final-Status.txt`. Changes no Hyper-V or security setting. |
+| `-NoRestart` | Applies everything but leaves the restart to you. |
+| `-SkipFirmwareOptOut` | Does not prepare the F3 confirmation screen. |
 
 ---
 
