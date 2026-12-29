@@ -5,11 +5,9 @@ A Windows app that turns off Hyper-V and everything built on it, for people whos
 > [!WARNING]
 > Windows becomes [less secure](#what-you-lose). WSL 2, Docker Desktop and Hyper-V virtual machines stop working. PIN, fingerprint and face sign-in are removed, so you need your password. The PC restarts up to twice. There is no undo button, so read [how to turn it back on](#turn-it-back-on) first.
 
-**[Download HyperV-Off-Tool-v1.0.2.zip](https://github.com/jestermaxdelta/hyper-v-off-tool/releases/download/v1.0.2/HyperV-Off-Tool-v1.0.2.zip)** for Windows 10 (version 1903 or later) and Windows 11, not Windows Server.
+**[Download HyperV-Off-Tool-v1.1.0.zip](https://github.com/jestermaxdelta/hyper-v-off-tool/releases/download/v1.1.0/HyperV-Off-Tool-v1.1.0.zip)** for Windows 10 (version 1903 or later) and Windows 11, not Windows Server.
 
-This page describes that version. The newer window in this repo is not released yet.
-
-![The app before a run. Quick check shows the hypervisor and VBS as Running, next to four steps: back up, turn off, restart, verify.](.github/images/window.png)
+![The app before a run. It lists what to do first, shows the hypervisor and VBS as Running, and names the four steps: back up, turn off, restart, verify.](.github/images/window.png)
 
 ## Before you start
 
@@ -21,24 +19,23 @@ This page describes that version. The newer window in this repo is not released 
 
 ## Turn it off
 
-1. **Check the download.** Run this in your Downloads folder. If the hash is different, delete the file.
+1. **Check the download.** Run this in your Downloads folder and compare the result with the SHA-256 on the [release page](https://github.com/jestermaxdelta/hyper-v-off-tool/releases/tag/v1.1.0). If it is different, delete the file.
 
    ```powershell
-   Get-FileHash .\HyperV-Off-Tool-v1.0.2.zip
-   # D3E3F9E6747AB998E471F7548589A047A0A7F586C2A587FBC61F86F1BE8C9D5B
+   Get-FileHash .\HyperV-Off-Tool-v1.1.0.zip
    ```
 
 2. **Unpack it.** Right-click the ZIP, choose **Extract All** and keep the files together.
-3. **Open `Start-HyperV-Off-Console.cmd`** and approve the administrator prompt. The scripts are unsigned, so Windows may warn you. Leave the PowerShell window open, and stay off the **Testing** page: it can turn off Microsoft Defender.
-4. **Save your work and click Turn off Hyper-V.** If the button says **Already off**, you are done. Confirm within 12 seconds, or press <kbd>Esc</kbd> to back out.
+3. **Open `Start-HyperV-Off-Console.cmd`** and approve the administrator prompt. The scripts are unsigned, so Windows may warn you.
+4. **Save your work and click Turn off Hyper-V.** If the app already says **Hyper-V is off**, you are done. Tick both boxes and click **Turn off Hyper-V** again. To back out, press <kbd>Esc</kbd>.
 
-   ![The confirm screen. It lists what will be turned off and has switches for restarting automatically, removing the firmware lock and opening again after restart.](.github/images/confirm.png)
+   ![The confirm screen. It lists what stops working and asks you to tick two boxes: your work is saved, and you know the password of this Windows account.](.github/images/confirm.png)
 
 5. **Wait for the restart.** The tool makes a restore point first, and stops if it cannot. You get a 30-second warning. **Cancel restart** delays it but undoes nothing.
 6. **Watch the screen as the PC starts.** If Microsoft asks you to confirm a change, press the key it shows, usually <kbd>F3</kbd>.
-7. **Sign in with your password.** The app opens again and finishes by itself. The **Overview** page then shows this:
+7. **Sign in with your password.** The app opens again and finishes by itself. The **Home** page then shows this:
 
-   ![The app after a run. It says Hyper-V is off, all four steps are done, the hypervisor is Stopped and VBS is Off.](.github/images/done.png)
+   ![The app after a run. It says Hyper-V is off, all four steps are done, and the hypervisor and VBS are Off.](.github/images/done.png)
 
 ## Turn it back on
 
@@ -71,6 +68,6 @@ Windows Sandbox and Application Guard are removed too, and some Android emulator
 
 - **Windows says your PIN isn't available:** choose **Sign-in options**, then the password icon.
 - **It stops at the restore point:** nothing was turned off. Turn on **System Protection** for drive C:, free at least 2 GB and try again.
-- **"Finished, but not everything is off.":** run it again and press the key on the Microsoft screen. On a managed PC, a policy may be turning VBS back on.
+- **"Not everything is off yet.":** click **Run again** and press the key on the Microsoft screen. On a managed PC, a policy may be turning VBS back on.
 
 The [guide](GUIDE.md#troubleshooting) has more fixes, the log files and the command line. [Report a problem](https://github.com/jestermaxdelta/hyper-v-off-tool/issues)
